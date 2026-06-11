@@ -1,0 +1,30 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Build / publish output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM64/
+publish/
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+
+# Rider
+.idea/
+
+# Modelos de IA descargados (pesados, se bajan en runtime)
+models/*.onnx
+*.onnx.download
+
+# Six Labors license (si algun dia se usa una de pago)
+sixlabors.lic

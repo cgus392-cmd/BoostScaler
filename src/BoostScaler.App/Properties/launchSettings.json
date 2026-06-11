@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "BoostScaler.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "BoostScaler.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

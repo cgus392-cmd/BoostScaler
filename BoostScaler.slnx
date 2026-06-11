@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BoostScaler.App/BoostScaler.App.csproj" />
+    <Project Path="src/BoostScaler.Core/BoostScaler.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BoostScaler.Core.Tests/BoostScaler.Core.Tests.csproj" />
+  </Folder>
+</Solution>
