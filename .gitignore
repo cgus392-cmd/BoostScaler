@@ -31,3 +31,8 @@ models/_*.png
 
 # Six Labors license (si algun dia se usa una de pago)
 sixlabors.lic
+
+# Empaquetado / firma MSIX
+dist/
+*.pfx
+*.cer
