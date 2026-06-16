@@ -18,45 +18,69 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="BoostScaler" Subtitle="Super-resolución con IA">
+        <TitleBar x:Name="AppTitleBar" Title="BoostScaler" Subtitle="by CG LABS">
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="Assets/AppIcon.ico" />
             </TitleBar.IconSource>
         </TitleBar>
 
-        <NavigationView
-            x:Name="Nav"
-            Grid.Row="1"
-            IsBackButtonVisible="Collapsed"
-            IsSettingsVisible="False"
-            PaneDisplayMode="Left"
-            SelectionChanged="Nav_SelectionChanged">
-            <NavigationView.MenuItems>
-                <NavigationViewItem Content="Inicio" Tag="home" IsSelected="True">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE80F;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Modelos" Tag="models">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE7B8;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.MenuItems>
-            <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Ajustes" Tag="settings">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE713;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Acerca de" Tag="about">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE946;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-            </NavigationView.FooterMenuItems>
+        <Grid Grid.Row="1">
+            <NavigationView
+                x:Name="Nav"
+                IsBackButtonVisible="Collapsed"
+                IsSettingsVisible="False"
+                PaneDisplayMode="Left"
+                SelectionChanged="Nav_SelectionChanged">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem Content="Inicio" Tag="home" IsSelected="True">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE80F;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Reescalar" Tag="upscale">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE799;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Modelos" Tag="models">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE7B8;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.MenuItems>
+                <NavigationView.FooterMenuItems>
+                    <NavigationViewItem Content="Ajustes" Tag="settings">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE713;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Acerca de" Tag="about">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE946;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.FooterMenuItems>
 
-            <Frame x:Name="ContentFrame" />
-        </NavigationView>
+                <Frame x:Name="ContentFrame" />
+            </NavigationView>
+
+            <!--  Pantalla de carga estilo Fluent (logo + nombre + anillo)  -->
+            <Grid x:Name="LoadingOverlay" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+                    <Border
+                        Width="96" Height="96"
+                        HorizontalAlignment="Center"
+                        CornerRadius="22"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                        <Image Source="ms-appx:///Assets/brand/cglabs_white_avatar.png" Width="60" Height="60" />
+                    </Border>
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="BoostScaler" HorizontalAlignment="Center" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                        <TextBlock Text="by CG LABS" HorizontalAlignment="Center" Opacity="0.6" Style="{StaticResource BodyTextBlockStyle}" />
+                    </StackPanel>
+                    <ProgressRing IsActive="True" Width="32" Height="32" Margin="0,16,0,0" />
+                </StackPanel>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>

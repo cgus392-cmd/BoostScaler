@@ -10,15 +10,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
-            <!--  Acento azul de marca CG LABS (sobrescribe el acento del sistema)  -->
-            <Color x:Key="SystemAccentColor">#0A84FF</Color>
-            <Color x:Key="SystemAccentColorLight1">#2E96FF</Color>
-            <Color x:Key="SystemAccentColorLight2">#54A8FF</Color>
-            <Color x:Key="SystemAccentColorLight3">#7DBBFF</Color>
-            <Color x:Key="SystemAccentColorDark1">#0070E0</Color>
-            <Color x:Key="SystemAccentColorDark2">#0059B3</Color>
-            <Color x:Key="SystemAccentColorDark3">#004380</Color>
-
+            <!--  El acento y el tema siguen los de Windows (no se fuerzan).  -->
             <helpers:BoolToVisibilityConverter x:Key="BoolToVisibility" />
             <helpers:BoolNegationConverter x:Key="BoolNegation" />
 
