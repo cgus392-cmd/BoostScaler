@@ -15,7 +15,7 @@
                     Width="64" Height="64"
                     CornerRadius="16"
                     Background="{ThemeResource AccentFillColorDefaultBrush}">
-                    <FontIcon Glyph="&#xE786;" FontSize="32" Foreground="White" />
+                    <Image Source="ms-appx:///Assets/brand/cglabs_white_avatar.png" Width="40" Height="40" />
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="BoostScaler" Style="{StaticResource TitleLargeTextBlockStyle}" />
@@ -51,11 +51,18 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock
-                Opacity="0.6"
-                Style="{StaticResource CaptionTextBlockStyle}"
-                TextWrapping="Wrap"
-                Text="Hecho por CG LABS. Los modelos descargables conservan sus respectivas licencias de origen." />
+            <StackPanel Spacing="8" Margin="0,8,0,0">
+                <Image x:Name="BrandLockup" HorizontalAlignment="Left" Height="26" Stretch="Uniform" />
+                <TextBlock
+                    Opacity="0.75"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="BoostScaler by CG · CG LABS · © 2026" />
+                <TextBlock
+                    Opacity="0.55"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    TextWrapping="Wrap"
+                    Text="Los modelos descargables conservan sus respectivas licencias de origen.  ·  cgus392@gmail.com" />
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </Page>
