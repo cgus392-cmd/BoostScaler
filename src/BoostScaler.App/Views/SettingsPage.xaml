@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="BoostScaler_App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="24">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Spacing="16">
+
+            <TextBlock Text="Ajustes" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <!--  Apariencia  -->
+            <Border Style="{StaticResource SettingsCardBorder}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="Tema" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="Apariencia de la aplicación." Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="1" MinWidth="160" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
+                        <ComboBoxItem Content="Seguir al sistema" />
+                        <ComboBoxItem Content="Claro" />
+                        <ComboBoxItem Content="Oscuro" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <!--  Motor local  -->
+            <TextBlock Text="Motor local (GPU)" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="4,4,0,0" />
+            <Border Style="{StaticResource SettingsCardBorder}">
+                <StackPanel Spacing="16">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Aceleración por GPU (DirectML)" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="Si se desactiva, el procesamiento usará la CPU (mucho más lento)." Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.UseDirectML, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Tamaño de tile" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="Más grande = más rápido pero usa más VRAM. Para 6 GB, 384 es un buen equilibrio." Opacity="0.7" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                        <NumberBox
+                            Grid.Column="1"
+                            MinWidth="140"
+                            Minimum="128"
+                            Maximum="512"
+                            SmallChange="64"
+                            LargeChange="128"
+                            SpinButtonPlacementMode="Inline"
+                            Value="{x:Bind ViewModel.TileSizeValue, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Solape entre tiles" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="Evita costuras visibles. 16 px suele bastar." Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                        <NumberBox
+                            Grid.Column="1"
+                            MinWidth="140"
+                            Minimum="0"
+                            Maximum="64"
+                            SmallChange="8"
+                            SpinButtonPlacementMode="Inline"
+                            Value="{x:Bind ViewModel.OverlapValue, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  Salida  -->
+            <TextBlock Text="Salida" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="4,4,0,0" />
+            <Border Style="{StaticResource SettingsCardBorder}">
+                <StackPanel Spacing="16">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Formato de imagen" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="PNG conserva máxima calidad; JPG/WEBP pesan menos." Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" MinWidth="140" SelectedIndex="{x:Bind ViewModel.FormatIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="PNG" />
+                            <ComboBoxItem Content="JPEG" />
+                            <ComboBoxItem Content="WEBP" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid ColumnSpacing="16" Visibility="{x:Bind ViewModel.ShowQuality, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Calidad" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.QualityText, Mode=OneWay}" Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                        <Slider Grid.Column="1" Width="200" Minimum="1" Maximum="100" Value="{x:Bind ViewModel.JpegQualityValue, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  En linea  -->
+            <TextBlock Text="Procesamiento en línea" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="4,4,0,0" />
+            <Border Style="{StaticResource SettingsCardBorder}">
+                <StackPanel Spacing="12">
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Opacity="0.8"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="El modo en línea usa la API de Replicate (modelo Real-ESRGAN). Necesitas tu propio token de api.replicate.com. El modo local no requiere nada de esto." />
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Token de API" Style="{StaticResource BodyTextBlockStyle}" />
+                        <PasswordBox x:Name="TokenBox" PlaceholderText="r8_..." PasswordChanged="TokenBox_PasswordChanged" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Versión del modelo (avanzado)" Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBox Text="{x:Bind ViewModel.OnlineModelVersion, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  Ubicacion  -->
+            <Border Style="{StaticResource SettingsCardBorder}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Carpeta de modelos" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.ModelsLocation}" Opacity="0.7" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

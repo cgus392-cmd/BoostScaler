@@ -26,5 +26,8 @@ BundleArtifacts/
 models/*.onnx
 *.onnx.download
 
+# Imagenes de prueba generadas/descargadas por el harness
+models/_*.png
+
 # Six Labors license (si algun dia se usa una de pago)
 sixlabors.lic

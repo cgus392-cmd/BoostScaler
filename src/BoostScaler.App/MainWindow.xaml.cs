@@ -1,14 +1,13 @@
+using BoostScaler_App.Services;
+using BoostScaler_App.Views;
 using Microsoft.UI.Xaml;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Animation;
 
 namespace BoostScaler_App;
 
 /// <summary>
-/// The application window. This hosts a Frame that displays pages. Add your
-/// UI and logic to MainPage.xaml / MainPage.xaml.cs instead of here so you
-/// can use Page features such as navigation events and the Loaded lifecycle.
+/// Ventana principal: barra de titulo Lucent + NavigationView que aloja las paginas.
 /// </summary>
 public sealed partial class MainWindow : Window
 {
@@ -18,10 +17,39 @@ public sealed partial class MainWindow : Window
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-
         AppWindow.SetIcon("Assets/AppIcon.ico");
 
-        // Navigate the root frame to the main page on startup.
-        RootFrame.Navigate(typeof(MainPage));
+        ApplyTheme(AppServices.Settings.Theme);
+
+        ContentFrame.Navigate(typeof(HomePage), null, new EntranceNavigationTransitionInfo());
+    }
+
+    /// <summary>Aplica el tema seleccionado al contenido raiz.</summary>
+    public void ApplyTheme(string theme)
+    {
+        if (RootGrid is null) return;
+        RootGrid.RequestedTheme = theme switch
+        {
+            "Light" => ElementTheme.Light,
+            "Dark" => ElementTheme.Dark,
+            _ => ElementTheme.Default,
+        };
+    }
+
+    private void Nav_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        if (args.SelectedItem is not NavigationViewItem item) return;
+
+        Type page = (item.Tag as string) switch
+        {
+            "home" => typeof(HomePage),
+            "models" => typeof(ModelsPage),
+            "settings" => typeof(SettingsPage),
+            "about" => typeof(AboutPage),
+            _ => typeof(HomePage),
+        };
+
+        if (ContentFrame.CurrentSourcePageType != page)
+            ContentFrame.Navigate(page, null, new EntranceNavigationTransitionInfo());
     }
 }

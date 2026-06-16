@@ -42,12 +42,18 @@ public sealed class Upscaler : IDisposable
         TileSize = tileSize;
         Overlap = overlap;
 
-        var options = new SessionOptions();
+        var options = new SessionOptions
+        {
+            GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL
+        };
         string provider = "CPU";
         if (useDirectML)
         {
             try
             {
+                // DirectML no es compatible con mem pattern; lo desactivamos.
+                options.EnableMemoryPattern = false;
+                options.ExecutionMode = ExecutionMode.ORT_SEQUENTIAL;
                 options.AppendExecutionProvider_DML(0);
                 provider = "DirectML";
             }
